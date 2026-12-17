@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.action-availability-status.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "ActionAvailabilityStatus",
   "description": "Canonical MDE source contract for the ActionAvailabilityStatus response shape.",
   "stage": "source",
@@ -100,7 +100,7 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:e3015563390d920072ec416785c181f4339b7cdc018e630e4027e323e89d37a1",
+    "definition": "sha256:ad5e180e073c1ce8a8d39d96bf7dc063c5365443bea493f4bc5561ab2fc9e39f",
     "arrow": "sha256:f7489250c5748c27887e89712cae78f32545d2c9e20b894e194c7b98470c239b"
   },
   "generation": {

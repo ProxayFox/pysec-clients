@@ -223,7 +223,7 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
     "action_availability_status": {
         "name": "mde.action-availability-status.source",
         "schema": "ACTION_AVAILABILITY_STATUS_SCHEMA",
-        "version": "1.0.0",
+        "version": "1.0.1",
     },
     "alert": {"name": "mde.alert.source", "schema": "ALERT_SCHEMA", "version": "1.0.1"},
     "asset_baseline_assessment": {

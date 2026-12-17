@@ -2,7 +2,7 @@
   "formatVersion": "1.0.0",
   "contracts": {
     "action_availability_status": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released": false
     },
     "alert": {
