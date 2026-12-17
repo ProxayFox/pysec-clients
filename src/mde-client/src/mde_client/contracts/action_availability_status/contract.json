@@ -61,7 +61,8 @@
         "Unisolation",
         "UnrestrictCodeExecution",
         "UnManagedDeviceUnisolation",
-        "LiveResponsePortal"
+        "LiveResponsePortal",
+        "CollectForensicArtifacts"
       ],
       "isFlags": false
     }
@@ -99,13 +100,13 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:2a0238d9b3e44d3cf3e2de574e805363172ba3a572505a3bc66ca5ad7a61dc89",
+    "definition": "sha256:e3015563390d920072ec416785c181f4339b7cdc018e630e4027e323e89d37a1",
     "arrow": "sha256:f7489250c5748c27887e89712cae78f32545d2c9e20b894e194c7b98470c239b"
   },
   "generation": {
     "generated": true,
     "generator": "mde-contract-gen",
-    "sourceMetadataHash": "sha256:41d1e2c159eb2363642f43bdeb17ba216e397148aa9fd4f77783be1f467ad70c",
+    "sourceMetadataHash": "sha256:1415eaefec2fb005c26648695846872d4329e5a53afe8c6e23eaea2d37c8f6ef",
     "generatedAt": "2026-08-20T02:01:23.067584Z",
     "doNotEdit": true
   }

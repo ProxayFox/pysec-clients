@@ -201,6 +201,7 @@ FULL_ACTION_TYPE = Literal[
     "UnrestrictCodeExecution",
     "UnManagedDeviceUnisolation",
     "LiveResponsePortal",
+    "CollectForensicArtifacts",
 ]
 IOA_CATEGORY = Literal[
     "None",

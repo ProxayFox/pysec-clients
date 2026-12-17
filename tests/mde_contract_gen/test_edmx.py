@@ -18,11 +18,11 @@ def test_metadata_catalogue_and_root_selection_are_stable() -> None:
     metadata = parse_metadata(DEFAULT_METADATA)
     roots = select_roots(metadata, load_overrides(DEFAULT_OVERRIDES))
 
-    assert len(metadata.entity_types) == 30
-    assert len(metadata.complex_types) == 73
+    assert len(metadata.entity_types) == 31
+    assert len(metadata.complex_types) == 75
     assert len(metadata.enum_types) == 60
-    assert len(metadata.operations) == 92
-    assert len(roots) == 51
+    assert len(metadata.operations) == 94
+    assert len(roots) == 53
     assert "PostDeviceGroupsRequest" not in roots
     assert "Machine" in roots
     assert "AssetVulnerability" in roots

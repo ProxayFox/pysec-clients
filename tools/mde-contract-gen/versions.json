@@ -113,6 +113,10 @@
       "version": "1.0.0",
       "released": false
     },
+    "forensics_collection": {
+      "version": "1.0.0",
+      "released": false
+    },
     "in_org_domain_stats": {
       "version": "1.0.0",
       "released": false
@@ -178,6 +182,10 @@
       "released": false
     },
     "public_product_fix_dto": {
+      "version": "1.0.0",
+      "released": false
+    },
+    "public_recommendation_severity_summary_dto": {
       "version": "1.0.0",
       "released": false
     },

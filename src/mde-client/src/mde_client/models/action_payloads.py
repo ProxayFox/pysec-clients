@@ -57,6 +57,10 @@ class CancelPayload(BasePayload):
     Title: str | None = None
 
 
+class CollectForensicsV2Payload(BasePayload):
+    Comment: str
+
+
 class CollectInvestigationPackagePayload(BasePayload):
     Comment: str
     ExternalId: str | None = None
@@ -215,6 +219,7 @@ __all__ = [
     "BatchUpdateAlertPayload",
     "BatchUpdateIndicatorPayload",
     "CancelPayload",
+    "CollectForensicsV2Payload",
     "CollectInvestigationPackagePayload",
     "CreateAlertByReferencePayload",
     "DeleteDeviceGroupsPayload",

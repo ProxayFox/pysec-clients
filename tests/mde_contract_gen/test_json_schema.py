@@ -22,7 +22,7 @@ def _load(slug: str) -> tuple[SourceContract, dict[str, Any]]:
 
 def test_all_json_schemas_are_draft_2020_12_and_contract_derived() -> None:
     paths = sorted(CONTRACTS.glob("*/schema.schema.json"))
-    assert len(paths) == 51
+    assert len(paths) == 53
     for path in paths:
         contract = SourceContract.model_validate_json(
             (path.parent / "contract.json").read_text(encoding="utf-8")

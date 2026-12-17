@@ -4894,6 +4894,195 @@
       }
     ]
   },
+  "FORENSICS_ARTIFACT_TYPE": {
+    "fields": [
+      {
+        "name": "artifactId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "artifactTypeId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "status",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "sizeBytes",
+        "nullable": true,
+        "type": {
+          "kind": "int64"
+        }
+      },
+      {
+        "name": "recordCount",
+        "nullable": true,
+        "type": {
+          "kind": "int32"
+        }
+      },
+      {
+        "name": "errorDetails",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      }
+    ]
+  },
+  "FORENSICS_COLLECTION_SCHEMA": {
+    "fields": [
+      {
+        "name": "jobId",
+        "nullable": false,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "deviceId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "profileId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "profileName",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "incidentId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "status",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "cancellationReason",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "triggeredBy",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "triggerType",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "createdAt",
+        "nullable": false,
+        "type": {
+          "kind": "timestamp",
+          "timezone": "UTC",
+          "unit": "us"
+        }
+      },
+      {
+        "name": "completedAt",
+        "nullable": true,
+        "type": {
+          "kind": "timestamp",
+          "timezone": "UTC",
+          "unit": "us"
+        }
+      },
+      {
+        "name": "artifacts",
+        "nullable": true,
+        "type": {
+          "kind": "list",
+          "valueField": {
+            "name": "item",
+            "nullable": true,
+            "type": {
+              "fields": [
+                {
+                  "name": "artifactId",
+                  "nullable": true,
+                  "type": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "name": "artifactTypeId",
+                  "nullable": true,
+                  "type": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "name": "status",
+                  "nullable": true,
+                  "type": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "name": "sizeBytes",
+                  "nullable": true,
+                  "type": {
+                    "kind": "int64"
+                  }
+                },
+                {
+                  "name": "recordCount",
+                  "nullable": true,
+                  "type": {
+                    "kind": "int32"
+                  }
+                },
+                {
+                  "name": "errorDetails",
+                  "nullable": true,
+                  "type": {
+                    "kind": "string"
+                  }
+                }
+              ],
+              "kind": "struct"
+            }
+          }
+        }
+      }
+    ]
+  },
   "INCIDENT_SCHEMA": {
     "fields": [
       {
@@ -8561,6 +8750,45 @@
       },
       {
         "name": "cveAddressed",
+        "nullable": false,
+        "type": {
+          "kind": "int64"
+        }
+      }
+    ]
+  },
+  "PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA": {
+    "fields": [
+      {
+        "name": "recommendationId",
+        "nullable": true,
+        "type": {
+          "kind": "string"
+        }
+      },
+      {
+        "name": "lowSeverityCveCount",
+        "nullable": false,
+        "type": {
+          "kind": "int64"
+        }
+      },
+      {
+        "name": "mediumSeverityCveCount",
+        "nullable": false,
+        "type": {
+          "kind": "int64"
+        }
+      },
+      {
+        "name": "highSeverityCveCount",
+        "nullable": false,
+        "type": {
+          "kind": "int64"
+        }
+      },
+      {
+        "name": "criticalSeverityCveCount",
         "nullable": false,
         "type": {
           "kind": "int64"

@@ -1,0 +1,130 @@
+{
+  "contractFormatVersion": "1.0.0",
+  "name": "mde.public-recommendation-severity-summary-dto.source",
+  "version": "1.0.0",
+  "title": "PublicRecommendationSeveritySummaryDto",
+  "description": "Canonical MDE source contract for the PublicRecommendationSeveritySummaryDto response shape.",
+  "stage": "source",
+  "owner": "mde-client",
+  "source": {
+    "system": "microsoft-defender-for-endpoint",
+    "metadataFormat": "odata-edmx",
+    "metadataNamespace": "microsoft.windowsDefenderATP.api",
+    "structuralType": "ComplexType",
+    "entityType": "PublicRecommendationSeveritySummaryDto",
+    "boundFunction": "SeveritySummary",
+    "returnType": "Collection(microsoft.windowsDefenderATP.api.PublicRecommendationSeveritySummaryDto)",
+    "keys": [],
+    "excludedNavigationProperties": [],
+    "operations": [
+      {
+        "kind": "Function",
+        "name": "SeveritySummary",
+        "bindingType": "Collection(microsoft.windowsDefenderATP.api.Recommendation)",
+        "returnType": "Collection(microsoft.windowsDefenderATP.api.PublicRecommendationSeveritySummaryDto)",
+        "collection": true
+      }
+    ]
+  },
+  "conventions": {
+    "requiredRule": "Nullable=\"false\" maps to required=true and nullable=false. An omitted Nullable attribute uses the OData default true and maps to required=false and nullable=true. Checked-in overrides may document verified runtime exceptions.",
+    "requiredDerivedFrom": "odata-nullable",
+    "enumRule": "Enums use logicalType=string for Arrow and API forward compatibility; enumRef preserves the current member catalogue and closed enums are opt-in.",
+    "guidRule": "Edm.Guid is represented as string with semantic uuid.",
+    "datetimeRule": "Edm.DateTimeOffset is represented as datetime with microsecond precision and UTC timezone.",
+    "unspecifiedNullableDefault": true,
+    "note": "Runtime corrections and polymorphic union behavior are declared in checked-in overrides."
+  },
+  "enums": {},
+  "definitions": {},
+  "fields": [
+    {
+      "name": "recommendationId",
+      "sourceName": "recommendationId",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "lowSeverityCveCount",
+      "sourceName": "lowSeverityCveCount",
+      "sourceType": "Edm.Int64",
+      "logicalType": "integer",
+      "required": true,
+      "nullable": false,
+      "key": false,
+      "constraints": {
+        "bitWidth": 64,
+        "signed": true
+      },
+      "wireHints": {
+        "jsSafeInteger": false,
+        "recommendedApiRepresentation": "string"
+      }
+    },
+    {
+      "name": "mediumSeverityCveCount",
+      "sourceName": "mediumSeverityCveCount",
+      "sourceType": "Edm.Int64",
+      "logicalType": "integer",
+      "required": true,
+      "nullable": false,
+      "key": false,
+      "constraints": {
+        "bitWidth": 64,
+        "signed": true
+      },
+      "wireHints": {
+        "jsSafeInteger": false,
+        "recommendedApiRepresentation": "string"
+      }
+    },
+    {
+      "name": "highSeverityCveCount",
+      "sourceName": "highSeverityCveCount",
+      "sourceType": "Edm.Int64",
+      "logicalType": "integer",
+      "required": true,
+      "nullable": false,
+      "key": false,
+      "constraints": {
+        "bitWidth": 64,
+        "signed": true
+      },
+      "wireHints": {
+        "jsSafeInteger": false,
+        "recommendedApiRepresentation": "string"
+      }
+    },
+    {
+      "name": "criticalSeverityCveCount",
+      "sourceName": "criticalSeverityCveCount",
+      "sourceType": "Edm.Int64",
+      "logicalType": "integer",
+      "required": true,
+      "nullable": false,
+      "key": false,
+      "constraints": {
+        "bitWidth": 64,
+        "signed": true
+      },
+      "wireHints": {
+        "jsSafeInteger": false,
+        "recommendedApiRepresentation": "string"
+      }
+    }
+  ],
+  "hashes": {
+    "definition": "sha256:33bf0ebda87946e23e1eb738fc21eebdb31be58911e6acc5037143747927b2fe",
+    "arrow": "sha256:f41ce6b969bfd8e7e1a4f144e0de9e075c97228e2cffacfa41e4bc6b68213782"
+  },
+  "generation": {
+    "generated": true,
+    "generator": "mde-contract-gen",
+    "sourceMetadataHash": "sha256:1415eaefec2fb005c26648695846872d4329e5a53afe8c6e23eaea2d37c8f6ef",
+    "generatedAt": "2026-12-17T02:27:29.882155Z",
+    "doNotEdit": true
+  }
+}

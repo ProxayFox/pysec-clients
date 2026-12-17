@@ -10,9 +10,14 @@ from mde_client.schemas import MACHINE_SCHEMA
 
 def test_registry_lists_every_vendored_contract() -> None:
     slugs = list_contracts()
-    assert len(slugs) == 51
+    assert len(slugs) == 53
     assert slugs == tuple(sorted(slugs))
-    assert {"asset_vulnerability", "machine"} <= set(slugs)
+    assert {
+        "asset_vulnerability",
+        "forensics_collection",
+        "machine",
+        "public_recommendation_severity_summary_dto",
+    } <= set(slugs)
 
 
 def test_bundle_exposes_contract_manager_handshake() -> None:

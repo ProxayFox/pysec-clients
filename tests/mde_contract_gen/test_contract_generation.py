@@ -14,7 +14,7 @@ from mde_contract_gen.overrides import load_overrides
 
 def test_all_vendored_contracts_round_trip_and_verify_hashes() -> None:
     paths = sorted(DEFAULT_CONTRACTS.glob("*/contract.json"))
-    assert len(paths) == 51
+    assert len(paths) == 53
     for path in paths:
         contract = SourceContract.model_validate_json(path.read_text(encoding="utf-8"))
         verify_hashes(contract)
