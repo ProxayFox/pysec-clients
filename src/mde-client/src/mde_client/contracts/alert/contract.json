@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.alert.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Alert",
   "description": "Canonical MDE source contract for the Alert response shape.",
   "stage": "source",
@@ -983,7 +983,7 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:ebced1cb3b13bfa726335d546668e638d925f0d6c447ee062cb850eb6fdd5154",
+    "definition": "sha256:56a5d41ee965f268838616d42df99b6003cba4a2589241a417f8a418ec0fb94c",
     "arrow": "sha256:f350605ff4dc90681de76f01a95feeaea1a89998edba1515a1ea5e8b4dcfc4bb"
   },
   "generation": {

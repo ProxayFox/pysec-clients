@@ -215,7 +215,7 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
         "schema": "ACTION_AVAILABILITY_STATUS_SCHEMA",
         "version": "1.0.0",
     },
-    "alert": {"name": "mde.alert.source", "schema": "ALERT_SCHEMA", "version": "1.0.0"},
+    "alert": {"name": "mde.alert.source", "schema": "ALERT_SCHEMA", "version": "1.0.1"},
     "asset_baseline_assessment": {
         "name": "mde.asset-baseline-assessment.source",
         "schema": "ASSET_BASELINE_ASSESSMENT_SCHEMA",
@@ -360,12 +360,12 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
     "incident": {
         "name": "mde.incident.source",
         "schema": "INCIDENT_SCHEMA",
-        "version": "1.0.0",
+        "version": "1.0.1",
     },
     "indicator": {
         "name": "mde.indicator.source",
         "schema": "INDICATOR_SCHEMA",
-        "version": "1.0.0",
+        "version": "1.0.1",
     },
     "investigation": {
         "name": "mde.investigation.source",
@@ -396,7 +396,7 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
     "machine_action": {
         "name": "mde.machine-action.source",
         "schema": "MACHINE_ACTION_SCHEMA",
-        "version": "1.0.0",
+        "version": "1.0.1",
     },
     "public_asset_dto": {
         "name": "mde.public-asset-dto.source",

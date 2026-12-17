@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.indicator.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Indicator",
   "description": "Canonical MDE source contract for the Indicator response shape.",
   "stage": "source",
@@ -479,7 +479,7 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:7c8c8f304f2147127ef7f6172b31d0da46e847ed4d1457e791042726cbad973d",
+    "definition": "sha256:29f86c49e25953561f1b619a02126b49ef063efd2119307280b00b2cdbe23131",
     "arrow": "sha256:fac1bbf6920ebd4e8516a0812e9897a2a9597da67efbf5d82fe5af3a85603bf4"
   },
   "generation": {

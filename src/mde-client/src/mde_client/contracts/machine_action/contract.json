@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.machine-action.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "MachineAction",
   "description": "Canonical MDE source contract for the MachineAction response shape.",
   "stage": "source",
@@ -693,7 +693,7 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:1f362a67fd4b7e4dcf7bdd7530b1194e78e4eca62d11d42f533279d3509de2c0",
+    "definition": "sha256:85420e4dbd50d45105db7c12369d282d7c366a2ace7bbe828954a7bccf180100",
     "arrow": "sha256:211fbafa9664463e9d9375e392872058106e43bafc8d380b557c2f2b2b187af0"
   },
   "generation": {

@@ -6,7 +6,7 @@
       "released": false
     },
     "alert": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released": false
     },
     "asset_baseline_assessment": {
@@ -126,11 +126,11 @@
       "released": false
     },
     "incident": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released": false
     },
     "indicator": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released": false
     },
     "investigation": {
@@ -158,7 +158,7 @@
       "released": false
     },
     "machine_action": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released": false
     },
     "public_asset_dto": {
