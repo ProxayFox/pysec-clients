@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.indicator.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Indicator",
   "description": "Canonical MDE source contract for the Indicator response shape.",
   "stage": "source",
@@ -51,7 +51,10 @@
         "EndpointConfigManagement",
         "IncidentTasks",
         "MDI",
-        "ActiveScan"
+        "ActiveScan",
+        "Disruption",
+        "DFS",
+        "M365DReportingServices"
       ],
       "isFlags": false
     },
@@ -476,13 +479,13 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:e399be38d8c825869ea88e375edf2f47941b15e16434c6fcd7f7131e977876d2",
+    "definition": "sha256:29f86c49e25953561f1b619a02126b49ef063efd2119307280b00b2cdbe23131",
     "arrow": "sha256:fac1bbf6920ebd4e8516a0812e9897a2a9597da67efbf5d82fe5af3a85603bf4"
   },
   "generation": {
     "generated": true,
     "generator": "mde-contract-gen",
-    "sourceMetadataHash": "sha256:667f1f2c9938e2eb07b9f281d9c7826d1adb6a56e4cdb940647faaad64779de7",
+    "sourceMetadataHash": "sha256:41d1e2c159eb2363642f43bdeb17ba216e397148aa9fd4f77783be1f467ad70c",
     "generatedAt": "2026-08-20T02:01:23.079945Z",
     "doNotEdit": true
   }

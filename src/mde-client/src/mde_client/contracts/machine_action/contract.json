@@ -1,7 +1,7 @@
 {
   "contractFormatVersion": "1.0.0",
   "name": "mde.machine-action.source",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "MachineAction",
   "description": "Canonical MDE source contract for the MachineAction response shape.",
   "stage": "source",
@@ -148,7 +148,9 @@
         "PutFile",
         "GetFile",
         "RunPowerShell",
-        "RunScript"
+        "RunScript",
+        "Processes",
+        "ProcessDump"
       ],
       "isFlags": false
     },
@@ -174,7 +176,9 @@
         "IsExternalSource",
         "FileUri",
         "ScriptHash",
-        "ScriptSource"
+        "ScriptSource",
+        "Pid",
+        "Type"
       ],
       "isFlags": false
     },
@@ -193,7 +197,10 @@
         "EndpointConfigManagement",
         "IncidentTasks",
         "MDI",
-        "ActiveScan"
+        "ActiveScan",
+        "Disruption",
+        "DFS",
+        "M365DReportingServices"
       ],
       "isFlags": false
     },
@@ -686,13 +693,13 @@
     }
   ],
   "hashes": {
-    "definition": "sha256:1197d8b293bc7ab2b190a6654d3c91f9764552b38229c26007b3cd137da81359",
+    "definition": "sha256:85420e4dbd50d45105db7c12369d282d7c366a2ace7bbe828954a7bccf180100",
     "arrow": "sha256:211fbafa9664463e9d9375e392872058106e43bafc8d380b557c2f2b2b187af0"
   },
   "generation": {
     "generated": true,
     "generator": "mde-contract-gen",
-    "sourceMetadataHash": "sha256:667f1f2c9938e2eb07b9f281d9c7826d1adb6a56e4cdb940647faaad64779de7",
+    "sourceMetadataHash": "sha256:41d1e2c159eb2363642f43bdeb17ba216e397148aa9fd4f77783be1f467ad70c",
     "generatedAt": "2026-08-20T02:01:23.082248Z",
     "doNotEdit": true
   }

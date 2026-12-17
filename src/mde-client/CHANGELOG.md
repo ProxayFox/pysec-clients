@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Added
+
+- Refreshed generated models and canonical contracts to recognize new Microsoft
+  Defender enum values.
+
+### Changed
+
+- Bumped the `alert`, `incident`, `indicator`, and `machine_action` contracts to
+  `1.0.1`. Their Arrow schemas are unchanged.
+- Refreshed workspace dependency pins and updated two tests for the newer `ty`.
+  Published dependency constraints are unchanged.
+
 ## [0.4.0] - 2026-08-20
 
 ### Added
