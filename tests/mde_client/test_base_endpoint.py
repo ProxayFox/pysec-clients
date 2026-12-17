@@ -295,9 +295,9 @@ class TestPagination:
         fixed_now = datetime(2026, 6, 3, 12, 0, 0, tzinfo=UTC)
         retry_at = fixed_now + timedelta(seconds=90)
 
-        class _FixedDatetime(datetime):
-            @classmethod
-            def now(cls, tz: tzinfo | None = None) -> datetime:
+        class _FixedDatetime:
+            @staticmethod
+            def now(tz: tzinfo | None = None) -> datetime:
                 if tz is None:
                     return fixed_now.replace(tzinfo=None)
                 return fixed_now.astimezone(tz)
