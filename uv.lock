@@ -1299,7 +1299,7 @@ wheels = [
 
 [[package]]
 name = "mde-client"
-version = "0.5.0"
+version = "0.6.0"
 source = { editable = "src/mde-client" }
 dependencies = [
     { name = "aiohttp" },
