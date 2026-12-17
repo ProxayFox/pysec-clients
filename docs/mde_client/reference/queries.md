@@ -35,6 +35,7 @@ This keeps query construction close to the upstream API surface and avoids a sec
 
 - `MachinesQuery`
 - `AlertsQuery`
+- `ForensicsCollectionsQuery`
 - `IndicatorsQuery`
 - `InvestigationQuery`
 - `MachineActionsQuery`

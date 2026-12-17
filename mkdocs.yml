@@ -100,6 +100,7 @@ nav:
               - domain: mde_client/reference/endpoints/domain.md
               - files: mde_client/reference/endpoints/files.md
               - firmware: mde_client/reference/endpoints/firmware.md
+              - forensics_collections: mde_client/reference/endpoints/forensics-collections.md
               - incidents: mde_client/reference/endpoints/incidents.md
               - indicators: mde_client/reference/endpoints/indicators.md
               - investigations: mde_client/reference/endpoints/investigations.md

@@ -14,6 +14,7 @@ Each page in this section documents one public endpoint property exposed by `MDE
 - [domain](domain.md)
 - [files](files.md)
 - [firmware](firmware.md)
+- [forensics_collections](forensics-collections.md)
 - [incidents](incidents.md)
 - [indicators](indicators.md)
 - [investigations](investigations.md)

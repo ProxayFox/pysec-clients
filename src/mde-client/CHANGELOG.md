@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA`).
 - Added the `CollectForensicsV2Payload` action payload model and the
   `CollectForensicArtifacts` member on `FULL_ACTION_TYPE` in `mde_client.models`.
+- Added `client.forensics_collections` (`ForensicsCollectionsEndpoint`,
+  `ForensicsCollectionsQuery`, `ForensicsCollectionResults`) for listing and
+  retrieving `/api/ForensicsCollectionsV2` jobs.
 
 ### Changed
 

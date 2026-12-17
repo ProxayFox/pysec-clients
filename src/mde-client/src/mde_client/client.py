@@ -21,6 +21,7 @@ if TYPE_CHECKING:
         DomainEndpoint,
         FileEndpoint,
         FirmwareEndpoint,
+        ForensicsCollectionsEndpoint,
         IncidentsEndpoint,
         IndicatorsEndpoint,
         InvestigationsEndpoint,
@@ -172,6 +173,13 @@ class MDEClient:
         from .endpoints import FileEndpoint
 
         return FileEndpoint(self._http, self._auth)
+
+    @property
+    def forensics_collections(self) -> ForensicsCollectionsEndpoint:
+        """Endpoint for `/api/ForensicsCollectionsV2` forensic collection jobs."""
+        from .endpoints import ForensicsCollectionsEndpoint
+
+        return ForensicsCollectionsEndpoint(self._http, self._auth)
 
     @property
     def incidents(self) -> IncidentsEndpoint:

@@ -50,6 +50,7 @@ If you do not use the context-manager form, call `close()` when you are done.
 - `domain`
 - `files`
 - `firmware`
+- `forensics_collections`
 - `incidents`
 - `indicators`
 - `investigations`
