@@ -1,10 +1,15 @@
 [
   {
-    "version": "mde-client-0.5.0",
-    "title": "mde-client 0.5.0",
+    "version": "mde-client-0.6.0",
+    "title": "mde-client 0.6.0",
     "aliases": [
       "latest"
     ]
+  },
+  {
+    "version": "mde-client-0.5.0",
+    "title": "mde-client 0.5.0",
+    "aliases": []
   },
   {
     "version": "mde-client-0.4.0",
