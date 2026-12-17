@@ -23,6 +23,7 @@ from pydantic import Field
 
 from ..models.action_payloads import (
     AddOrRemoveTagForMultipleMachinesPayload,
+    CollectForensicsV2Payload,
     CollectInvestigationPackagePayload,
     InitiateInvestigationPayload,
     IsolatePayload,
@@ -63,6 +64,7 @@ if TYPE_CHECKING:
     from .certificateInventory import CertificateInventoryResults
     from .deviceAvHealth import DeviceAVHealthResults
     from .firmware import AssetHardwareFirmwareResults, FirmwareResults
+    from .forensics_collections import ForensicsCollectionResults
     from .investigations import InvestigationResults
     from .machineActions import ActionAvailabilityStatusResults, MachineActionsResults
     from .misc import ProductDTOResults
@@ -397,6 +399,33 @@ class MachinesEndpoint(BaseEndpoint):
             method="POST",
             path=path,
             request_kwargs={"json": payload.model_dump()},
+        )
+
+    def collect_forensics_v2(
+        self, machine_id: str, payload: CollectForensicsV2Payload
+    ) -> ForensicsCollectionResults:
+        """Start a forensics collection (v2) job on a machine.
+
+        Args:
+            machine_id: Defender machine ID.
+            payload: Request body specifying the collection comment.
+
+        Returns:
+            Lazy single-record `ForensicsCollectionResults` handle for the
+            created `ForensicsCollection` job.
+
+        **Docs:** Null (undocumented endpoint)
+        """
+        from .forensics_collections import ForensicsCollectionResults
+
+        path = f"{self._PATH}/{machine_id}/CollectForensicsV2"
+        return ForensicsCollectionResults(
+            self,
+            {},
+            path=path,
+            single=True,
+            method="POST",
+            request_kwargs={"json": payload.model_dump(exclude_none=True)},
         )
 
     # === Browser Extension related endpoints ===
