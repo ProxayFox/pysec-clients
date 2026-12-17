@@ -302,7 +302,12 @@ class TestSchemaModuleIntegrity:
 
     def test_no_duplicate_names_in_all(self) -> None:
         seen: set[str] = set()
-        dupes = [n for n in _ALL_NAMES if n in seen or seen.add(n)]  # type: ignore[func-returns-value]
+        dupes: list[str] = []
+        for name in _ALL_NAMES:
+            if name in seen:
+                dupes.append(name)
+            else:
+                seen.add(name)
         assert not dupes, f"Duplicate names in __all__: {dupes}"
 
     @pytest.mark.parametrize("const_name", _SCHEMA_NAMES)
