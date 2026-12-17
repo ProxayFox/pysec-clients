@@ -37,10 +37,11 @@ def test_support_model_surface_is_generated_by_standalone_tool(
 
 
 def test_public_support_model_exports_are_preserved() -> None:
-    assert len(models.__all__) == 94
+    assert len(models.__all__) == 95
     assert {
         "ALERT_SEVERITY",
         "BatchUpdateIndicatorPayload",
+        "CollectForensicsV2Payload",
         "SCANAUTHENTICATIONPARAMS",
         "WindowsAuthParams",
     } <= set(models.__all__)

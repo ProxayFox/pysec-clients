@@ -156,7 +156,7 @@ Unlike the other terminals it is not cached and issues fresh requests on every c
 | `advanced_queries` | Advanced hunting query execution |
 | `software`, `vulnerabilities`, `recommendations`, `remediations`, `score`, `baseline_configurations` | Exposure, remediation, score, and baseline-related datasets |
 | `browser_extension`, `certificate_inventory`, `device_av_health` | Assessment inventory and export-backed datasets |
-| `files`, `domain`, `ips`, `user`, `investigations`, `indicators`, `library`, `machine_actions` | Related entity lookups, response actions, indicator management, and live response library operations |
+| `files`, `domain`, `ips`, `user`, `forensics_collections`, `investigations`, `indicators`, `library`, `machine_actions` | Related entity lookups, forensic collections, response actions, indicator management, and live response library operations |
 
 The full property list is defined on `MDEClient`, but the important pattern is consistent: endpoint methods return a results wrapper or a small success value, and the wrapper APIs stay uniform across endpoint families.
 

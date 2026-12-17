@@ -71,6 +71,10 @@ if TYPE_CHECKING:
     from .export_files_response.schema import EXPORT_FILES_RESPONSE_SCHEMA
     from .file.schema import FILE_SCHEMA
     from .firmware.schema import FIRMWARE_SCHEMA
+    from .forensics_collection.schema import (
+        FORENSICS_ARTIFACT_TYPE,
+        FORENSICS_COLLECTION_SCHEMA,
+    )
     from .in_org_domain_stats.schema import IN_ORG_DOMAIN_STATS_SCHEMA
     from .in_org_file_stats.schema import IN_ORG_FILE_STATS_SCHEMA
     from .in_org_ip_stats.schema import IN_ORG_IP_STATS_SCHEMA
@@ -111,6 +115,9 @@ if TYPE_CHECKING:
     from .public_distribution_dto.schema import PUBLIC_DISTRIBUTION_DTO_SCHEMA
     from .public_product_dto.schema import PUBLIC_PRODUCT_DTO_SCHEMA
     from .public_product_fix_dto.schema import PUBLIC_PRODUCT_FIX_DTO_SCHEMA
+    from .public_recommendation_severity_summary_dto.schema import (
+        PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA,
+    )
     from .public_vulnerability_dto.schema import PUBLIC_VULNERABILITY_DTO_SCHEMA
     from .recommendation.schema import RECOMMENDATION_SCHEMA
     from .remediation_task.schema import REMEDIATION_TASK_SCHEMA
@@ -172,6 +179,8 @@ _NAME_TO_SLUG: dict[str, str] = {
     "EXPORT_FILES_RESPONSE_SCHEMA": "export_files_response",
     "FILE_SCHEMA": "file",
     "FIRMWARE_SCHEMA": "firmware",
+    "FORENSICS_COLLECTION_SCHEMA": "forensics_collection",
+    "FORENSICS_ARTIFACT_TYPE": "forensics_collection",
     "IN_ORG_DOMAIN_STATS_SCHEMA": "in_org_domain_stats",
     "IN_ORG_FILE_STATS_SCHEMA": "in_org_file_stats",
     "IN_ORG_IP_STATS_SCHEMA": "in_org_ip_stats",
@@ -200,6 +209,7 @@ _NAME_TO_SLUG: dict[str, str] = {
     "PUBLIC_DISTRIBUTION_DTO_SCHEMA": "public_distribution_dto",
     "PUBLIC_PRODUCT_DTO_SCHEMA": "public_product_dto",
     "PUBLIC_PRODUCT_FIX_DTO_SCHEMA": "public_product_fix_dto",
+    "PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA": "public_recommendation_severity_summary_dto",
     "PUBLIC_VULNERABILITY_DTO_SCHEMA": "public_vulnerability_dto",
     "RECOMMENDATION_SCHEMA": "recommendation",
     "REMEDIATION_TASK_SCHEMA": "remediation_task",
@@ -213,7 +223,7 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
     "action_availability_status": {
         "name": "mde.action-availability-status.source",
         "schema": "ACTION_AVAILABILITY_STATUS_SCHEMA",
-        "version": "1.0.0",
+        "version": "1.0.1",
     },
     "alert": {"name": "mde.alert.source", "schema": "ALERT_SCHEMA", "version": "1.0.1"},
     "asset_baseline_assessment": {
@@ -342,6 +352,11 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
         "schema": "FIRMWARE_SCHEMA",
         "version": "1.0.0",
     },
+    "forensics_collection": {
+        "name": "mde.forensics-collection.source",
+        "schema": "FORENSICS_COLLECTION_SCHEMA",
+        "version": "1.0.0",
+    },
     "in_org_domain_stats": {
         "name": "mde.in-org-domain-stats.source",
         "schema": "IN_ORG_DOMAIN_STATS_SCHEMA",
@@ -421,6 +436,11 @@ _CONTRACT_INDEX: dict[str, dict[str, str]] = {
     "public_product_fix_dto": {
         "name": "mde.public-product-fix-dto.source",
         "schema": "PUBLIC_PRODUCT_FIX_DTO_SCHEMA",
+        "version": "1.0.0",
+    },
+    "public_recommendation_severity_summary_dto": {
+        "name": "mde.public-recommendation-severity-summary-dto.source",
+        "schema": "PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA",
         "version": "1.0.0",
     },
     "public_vulnerability_dto": {
@@ -510,6 +530,8 @@ __all__ = [
     "EXPORT_FILES_RESPONSE_SCHEMA",
     "FILE_SCHEMA",
     "FIRMWARE_SCHEMA",
+    "FORENSICS_ARTIFACT_TYPE",
+    "FORENSICS_COLLECTION_SCHEMA",
     "INCIDENT_SCHEMA",
     "INDICATOR_SCHEMA",
     "INVESTIGATION_SCHEMA",
@@ -533,6 +555,7 @@ __all__ = [
     "PUBLIC_DISTRIBUTION_DTO_TYPE",
     "PUBLIC_PRODUCT_DTO_SCHEMA",
     "PUBLIC_PRODUCT_FIX_DTO_SCHEMA",
+    "PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA",
     "PUBLIC_VULNERABILITY_DTO_SCHEMA",
     "RECOMMENDATION_SCHEMA",
     "RELATED_FILE_INFO_TYPE",

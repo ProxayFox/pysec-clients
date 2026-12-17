@@ -39,6 +39,10 @@ if TYPE_CHECKING:
         FirmwareEndpoint,
         FirmwareResults,
     )
+    from .forensics_collections import (
+        ForensicsCollectionResults,
+        ForensicsCollectionsEndpoint,
+    )
     from .incidents import IncidentsEndpoint
     from .indicators import IndicatorsEndpoint, IndicatorsResults
     from .investigations import InvestigationsEndpoint
@@ -56,7 +60,11 @@ if TYPE_CHECKING:
         MachinesEndpoint,
     )
     from .misc import ProductDTOResults, PublicProductDTOResults
-    from .recommendations import RecommendationResults, RecommendationsEndpoint
+    from .recommendations import (
+        RecommendationResults,
+        RecommendationsEndpoint,
+        RecommendationSeveritySummaryResults,
+    )
     from .remediations import RemediationEndpoint, RemediationResults
     from .score import ScoreEndpoint, ScoreResults
     from .securityBaseline import (
@@ -102,6 +110,8 @@ _NAME_TO_MODULE = {
     "FirmwareEndpoint": "firmware",
     "FirmwareResults": "firmware",
     "AssetHardwareFirmwareResults": "firmware",
+    "ForensicsCollectionsEndpoint": "forensics_collections",
+    "ForensicsCollectionResults": "forensics_collections",
     "IncidentsEndpoint": "incidents",
     "IndicatorsEndpoint": "indicators",
     "IndicatorsResults": "indicators",
@@ -121,6 +131,7 @@ _NAME_TO_MODULE = {
     "PublicProductDTOResults": "misc",
     "RecommendationsEndpoint": "recommendations",
     "RecommendationResults": "recommendations",
+    "RecommendationSeveritySummaryResults": "recommendations",
     "RemediationEndpoint": "remediations",
     "RemediationResults": "remediations",
     "ScoreEndpoint": "score",
@@ -192,6 +203,9 @@ __all__ = [
     "FirmwareEndpoint",
     "FirmwareResults",
     "AssetHardwareFirmwareResults",
+    # Forensics Collections
+    "ForensicsCollectionsEndpoint",
+    "ForensicsCollectionResults",
     # Incidents
     "IncidentsEndpoint",
     # Indicators
@@ -220,6 +234,7 @@ __all__ = [
     # Recommendations
     "RecommendationsEndpoint",
     "RecommendationResults",
+    "RecommendationSeveritySummaryResults",
     # Remediations
     "RemediationEndpoint",
     "RemediationResults",

@@ -1,0 +1,255 @@
+{
+  "contractFormatVersion": "1.0.0",
+  "name": "mde.forensics-collection.source",
+  "version": "1.0.0",
+  "title": "ForensicsCollection",
+  "description": "Canonical MDE source contract for the ForensicsCollection response shape.",
+  "stage": "source",
+  "owner": "mde-client",
+  "source": {
+    "system": "microsoft-defender-for-endpoint",
+    "metadataFormat": "odata-edmx",
+    "metadataNamespace": "microsoft.windowsDefenderATP.api",
+    "structuralType": "EntityType",
+    "entityType": "ForensicsCollection",
+    "entitySet": "ForensicsCollectionsV2",
+    "keys": [
+      "jobId"
+    ],
+    "excludedNavigationProperties": [],
+    "operations": [
+      {
+        "kind": "EntitySet",
+        "name": "ForensicsCollectionsV2",
+        "returnType": "Collection(microsoft.windowsDefenderATP.api.ForensicsCollection)",
+        "collection": true
+      },
+      {
+        "kind": "Action",
+        "name": "CollectForensicsV2",
+        "bindingType": "microsoft.windowsDefenderATP.api.Machine",
+        "returnType": "microsoft.windowsDefenderATP.api.ForensicsCollection",
+        "collection": false
+      }
+    ]
+  },
+  "conventions": {
+    "requiredRule": "Nullable=\"false\" maps to required=true and nullable=false. An omitted Nullable attribute uses the OData default true and maps to required=false and nullable=true. Checked-in overrides may document verified runtime exceptions.",
+    "requiredDerivedFrom": "odata-nullable",
+    "enumRule": "Enums use logicalType=string for Arrow and API forward compatibility; enumRef preserves the current member catalogue and closed enums are opt-in.",
+    "guidRule": "Edm.Guid is represented as string with semantic uuid.",
+    "datetimeRule": "Edm.DateTimeOffset is represented as datetime with microsecond precision and UTC timezone.",
+    "unspecifiedNullableDefault": true,
+    "note": "Runtime corrections and polymorphic union behavior are declared in checked-in overrides."
+  },
+  "enums": {},
+  "definitions": {
+    "ForensicsArtifact": {
+      "sourceType": "microsoft.windowsDefenderATP.api.ForensicsArtifact",
+      "logicalType": "object",
+      "fields": [
+        {
+          "name": "artifactId",
+          "sourceName": "artifactId",
+          "sourceType": "Edm.String",
+          "logicalType": "string",
+          "required": false,
+          "nullable": true,
+          "key": false
+        },
+        {
+          "name": "artifactTypeId",
+          "sourceName": "artifactTypeId",
+          "sourceType": "Edm.String",
+          "logicalType": "string",
+          "required": false,
+          "nullable": true,
+          "key": false
+        },
+        {
+          "name": "status",
+          "sourceName": "status",
+          "sourceType": "Edm.String",
+          "logicalType": "string",
+          "required": false,
+          "nullable": true,
+          "key": false
+        },
+        {
+          "name": "sizeBytes",
+          "sourceName": "sizeBytes",
+          "sourceType": "Edm.Int64",
+          "logicalType": "integer",
+          "required": false,
+          "nullable": true,
+          "key": false,
+          "constraints": {
+            "bitWidth": 64,
+            "signed": true
+          },
+          "wireHints": {
+            "jsSafeInteger": false,
+            "recommendedApiRepresentation": "string"
+          }
+        },
+        {
+          "name": "recordCount",
+          "sourceName": "recordCount",
+          "sourceType": "Edm.Int32",
+          "logicalType": "integer",
+          "required": false,
+          "nullable": true,
+          "key": false,
+          "constraints": {
+            "bitWidth": 32,
+            "signed": true
+          }
+        },
+        {
+          "name": "errorDetails",
+          "sourceName": "errorDetails",
+          "sourceType": "Edm.String",
+          "logicalType": "string",
+          "required": false,
+          "nullable": true,
+          "key": false
+        }
+      ]
+    }
+  },
+  "fields": [
+    {
+      "name": "jobId",
+      "sourceName": "jobId",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": true,
+      "nullable": false,
+      "key": true
+    },
+    {
+      "name": "deviceId",
+      "sourceName": "deviceId",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "profileId",
+      "sourceName": "profileId",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "profileName",
+      "sourceName": "profileName",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "incidentId",
+      "sourceName": "incidentId",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "status",
+      "sourceName": "status",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "cancellationReason",
+      "sourceName": "cancellationReason",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "triggeredBy",
+      "sourceName": "triggeredBy",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "triggerType",
+      "sourceName": "triggerType",
+      "sourceType": "Edm.String",
+      "logicalType": "string",
+      "required": false,
+      "nullable": true,
+      "key": false
+    },
+    {
+      "name": "createdAt",
+      "sourceName": "createdAt",
+      "sourceType": "Edm.DateTimeOffset",
+      "logicalType": "datetime",
+      "required": true,
+      "nullable": false,
+      "key": false,
+      "format": {
+        "unit": "microsecond",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "name": "completedAt",
+      "sourceName": "completedAt",
+      "sourceType": "Edm.DateTimeOffset",
+      "logicalType": "datetime",
+      "required": false,
+      "nullable": true,
+      "key": false,
+      "format": {
+        "unit": "microsecond",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "name": "artifacts",
+      "sourceName": "artifacts",
+      "sourceType": "Collection(microsoft.windowsDefenderATP.api.ForensicsArtifact)",
+      "logicalType": "array",
+      "required": false,
+      "nullable": true,
+      "key": false,
+      "items": {
+        "logicalType": "object",
+        "nullable": true,
+        "sourceType": "microsoft.windowsDefenderATP.api.ForensicsArtifact",
+        "ref": "ForensicsArtifact"
+      }
+    }
+  ],
+  "hashes": {
+    "definition": "sha256:6f74639128aa818b6e0a42772d87df1093673d5d8f04c8f58f988fda8b9ffad9",
+    "arrow": "sha256:a4e60e6e96f7cab95ae7c311fd2139ff8f03a29768ccc6c1b0f973b949dddf0a"
+  },
+  "generation": {
+    "generated": true,
+    "generator": "mde-contract-gen",
+    "sourceMetadataHash": "sha256:1415eaefec2fb005c26648695846872d4329e5a53afe8c6e23eaea2d37c8f6ef",
+    "generatedAt": "2026-12-17T02:27:29.873087Z",
+    "doNotEdit": true
+  }
+}

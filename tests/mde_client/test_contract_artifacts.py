@@ -17,7 +17,7 @@ def test_every_endpoint_has_exactly_three_generated_files() -> None:
         for path in CONTRACTS.iterdir()
         if path.is_dir() and (path / "contract.json").is_file()
     )
-    assert len(endpoint_directories) == 51
+    assert len(endpoint_directories) == 53
     for directory in endpoint_directories:
         assert {path.name for path in directory.iterdir() if path.is_file()} == {
             "contract.json",
