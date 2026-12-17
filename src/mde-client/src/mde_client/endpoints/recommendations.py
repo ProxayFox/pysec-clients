@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 from ..models.enums import PUBLIC_RECOMMENDATION_EXCEPTION_STATUS
 from ..schemas import (
+    PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA,
     RECOMMENDATION_SCHEMA,
 )
 from .base import BaseEndpoint, BaseQuery, BaseResults
@@ -38,6 +39,12 @@ class RecommendationResults(BaseResults):
     """Results from the /api/recommendations endpoint."""
 
     SCHEMA = RECOMMENDATION_SCHEMA
+
+
+class RecommendationSeveritySummaryResults(BaseResults):
+    """Results from the /api/recommendations/severitySummary endpoint."""
+
+    SCHEMA = PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA
 
 
 class RecommendationsEndpoint(BaseEndpoint):
@@ -92,3 +99,14 @@ class RecommendationsEndpoint(BaseEndpoint):
 
         path = f"{self._PATH}/{id}/vulnerabilities"
         return VulnerabilityDTOResults(self, {}, path=path)
+
+    def severitySummary(self) -> RecommendationSeveritySummaryResults:
+        """Get CVE severity summary counts across security recommendations.
+
+        Returns a lazy `RecommendationSeveritySummaryResults` wrapper for
+        `/api/recommendations/severitySummary`.
+
+        **Docs:** Null (undocumented endpoint)
+        """
+        path = f"{self._PATH}/severitySummary"
+        return RecommendationSeveritySummaryResults(self, {}, path=path)

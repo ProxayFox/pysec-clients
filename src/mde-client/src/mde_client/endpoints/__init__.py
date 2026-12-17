@@ -60,7 +60,11 @@ if TYPE_CHECKING:
         MachinesEndpoint,
     )
     from .misc import ProductDTOResults, PublicProductDTOResults
-    from .recommendations import RecommendationResults, RecommendationsEndpoint
+    from .recommendations import (
+        RecommendationResults,
+        RecommendationsEndpoint,
+        RecommendationSeveritySummaryResults,
+    )
     from .remediations import RemediationEndpoint, RemediationResults
     from .score import ScoreEndpoint, ScoreResults
     from .securityBaseline import (
@@ -127,6 +131,7 @@ _NAME_TO_MODULE = {
     "PublicProductDTOResults": "misc",
     "RecommendationsEndpoint": "recommendations",
     "RecommendationResults": "recommendations",
+    "RecommendationSeveritySummaryResults": "recommendations",
     "RemediationEndpoint": "remediations",
     "RemediationResults": "remediations",
     "ScoreEndpoint": "score",
@@ -229,6 +234,7 @@ __all__ = [
     # Recommendations
     "RecommendationsEndpoint",
     "RecommendationResults",
+    "RecommendationSeveritySummaryResults",
     # Remediations
     "RemediationEndpoint",
     "RemediationResults",

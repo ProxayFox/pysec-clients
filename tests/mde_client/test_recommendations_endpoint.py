@@ -8,8 +8,10 @@ from mde_client.endpoints.recommendations import (
     RecommendationQuery,
     RecommendationResults,
     RecommendationsEndpoint,
+    RecommendationSeveritySummaryResults,
 )
 from mde_client.endpoints.vulnerabilities import VulnerabilityDTOResults
+from mde_client.schemas import PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA
 
 
 class TestGetAll:
@@ -90,3 +92,39 @@ class TestVulnerabilities:
         result = make_endpoint(RecommendationsEndpoint).vulnerabilities("rec-1")
         assert isinstance(result, VulnerabilityDTOResults)
         assert result._path == "/api/recommendations/rec-1/vulnerabilities"
+
+
+class TestSeveritySummary:
+    def test_path_and_type(self, make_endpoint) -> None:
+        result = make_endpoint(RecommendationsEndpoint).severitySummary()
+        assert isinstance(result, RecommendationSeveritySummaryResults)
+        assert result.SCHEMA is PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA
+        assert result._path == "/api/recommendations/severitySummary"
+        assert result._method == "GET"
+        assert result._params == {}
+        assert result._single is False
+
+    def test_materializes_severity_summary(
+        self, make_endpoint, fake_response, monkeypatch
+    ) -> None:
+        endpoint = make_endpoint(RecommendationsEndpoint)
+        result = endpoint.severitySummary()
+        summary = {
+            "recommendationId": "va-_-microsoft-_-edge",
+            "lowSeverityCveCount": 1,
+            "mediumSeverityCveCount": 4,
+            "highSeverityCveCount": 2,
+            "criticalSeverityCveCount": 0,
+        }
+
+        async def fake_arequest(method: str, path: str, **kwargs):
+            assert method == "GET"
+            assert path == "/api/recommendations/severitySummary"
+            return fake_response(method, path, {"value": [summary]})
+
+        monkeypatch.setattr(endpoint, "_arequest", fake_arequest)
+
+        assert result.to_dicts() == [summary]
+        table = result.to_arrow()
+        assert table.schema == PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA
+        assert table.num_rows == 1
