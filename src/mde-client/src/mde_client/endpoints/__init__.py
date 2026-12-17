@@ -39,6 +39,10 @@ if TYPE_CHECKING:
         FirmwareEndpoint,
         FirmwareResults,
     )
+    from .forensics_collections import (
+        ForensicsCollectionResults,
+        ForensicsCollectionsEndpoint,
+    )
     from .incidents import IncidentsEndpoint
     from .indicators import IndicatorsEndpoint, IndicatorsResults
     from .investigations import InvestigationsEndpoint
@@ -106,6 +110,8 @@ _NAME_TO_MODULE = {
     "FirmwareEndpoint": "firmware",
     "FirmwareResults": "firmware",
     "AssetHardwareFirmwareResults": "firmware",
+    "ForensicsCollectionsEndpoint": "forensics_collections",
+    "ForensicsCollectionResults": "forensics_collections",
     "IncidentsEndpoint": "incidents",
     "IndicatorsEndpoint": "indicators",
     "IndicatorsResults": "indicators",
@@ -197,6 +203,9 @@ __all__ = [
     "FirmwareEndpoint",
     "FirmwareResults",
     "AssetHardwareFirmwareResults",
+    # Forensics Collections
+    "ForensicsCollectionsEndpoint",
+    "ForensicsCollectionResults",
     # Incidents
     "IncidentsEndpoint",
     # Indicators

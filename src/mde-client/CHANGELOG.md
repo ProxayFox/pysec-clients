@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `CollectForensicArtifacts` member on `FULL_ACTION_TYPE` in `mde_client.models`.
 - Added `RecommendationsEndpoint.severitySummary()` and
   `RecommendationSeveritySummaryResults` for `/api/recommendations/severitySummary`.
+- Added `client.forensics_collections` (`ForensicsCollectionsEndpoint`,
+  `ForensicsCollectionsQuery`, `ForensicsCollectionResults`) for listing and
+  retrieving `/api/ForensicsCollectionsV2` jobs.
+- Added `MachinesEndpoint.collect_forensics_v2()` for triggering
+  `POST /api/machines/{id}/CollectForensicsV2` with `CollectForensicsV2Payload`.
 
 ### Changed
 

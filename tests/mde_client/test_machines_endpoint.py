@@ -12,11 +12,14 @@ from datetime import UTC, datetime, timedelta, timezone
 from unittest.mock import MagicMock
 
 import httpx
+from mde_client.endpoints.forensics_collections import ForensicsCollectionResults
 from mde_client.endpoints.machines import (
     MachineResults,
     MachinesEndpoint,
     MachinesQuery,
 )
+from mde_client.models.action_payloads import CollectForensicsV2Payload
+from mde_client.schemas import FORENSICS_COLLECTION_SCHEMA
 
 # ------------------------------------------------------------------
 # Helpers
@@ -184,3 +187,47 @@ class TestMachinesQuery:
     def test_skip_produces_dollar_skip(self) -> None:
         params = MachinesQuery(skip=50).to_odata_filters
         assert params["$skip"] == "50"
+
+
+# ------------------------------------------------------------------
+# collect_forensics_v2 — POST action returning ForensicsCollectionResults
+# ------------------------------------------------------------------
+
+
+class TestCollectForensicsV2:
+    def test_request_construction(self) -> None:
+        payload = CollectForensicsV2Payload(Comment="Investigating alert")
+        result = _make_endpoint().collect_forensics_v2(MACHINE_ID, payload)
+        assert isinstance(result, ForensicsCollectionResults)
+        assert result.SCHEMA is FORENSICS_COLLECTION_SCHEMA
+        assert result._path == f"/api/machines/{MACHINE_ID}/CollectForensicsV2"
+        assert result._method == "POST"
+        assert result._single is True
+        assert result._params == {}
+        assert result._request_kwargs == {"json": payload.model_dump(exclude_none=True)}
+
+    def test_materializes_created_collection(self, fake_response, monkeypatch) -> None:
+        endpoint = _make_endpoint()
+        payload = CollectForensicsV2Payload(Comment="Investigating alert")
+        result = endpoint.collect_forensics_v2(MACHINE_ID, payload)
+        record = {
+            "jobId": "job-789",
+            "deviceId": MACHINE_ID,
+            "status": "Pending",
+            "createdAt": "2026-12-17T03:00:00Z",
+            "artifacts": [],
+        }
+
+        def fake_request(method: str, path: str, **kwargs):
+            assert method == "POST"
+            assert path == f"/api/machines/{MACHINE_ID}/CollectForensicsV2"
+            assert kwargs["json"] == {"Comment": "Investigating alert"}
+            return fake_response(method, path, record)
+
+        monkeypatch.setattr(endpoint, "_request", fake_request)
+
+        rows = result.to_dicts()
+        assert len(rows) == 1
+        assert rows[0]["jobId"] == "job-789"
+        assert rows[0]["deviceId"] == MACHINE_ID
+        assert result.to_arrow().schema == FORENSICS_COLLECTION_SCHEMA

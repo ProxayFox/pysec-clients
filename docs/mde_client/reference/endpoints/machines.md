@@ -27,6 +27,7 @@ Access machine inventory and machine-scoped related resources.
 - `runCustomPlaybook(id: str, payload: RunCustomPlaybookPayload) -> Response`: run a custom playbook on a machine.
 - `setDeviceValue(id: str, payload: SetDeviceValuePayload) -> Response`: set a device value for a machine.
 - `setExclusion(id: str, payload: SetExclusionPayload) -> Response`: set an exclusion for a machine.
+- `collect_forensics_v2(machine_id: str, payload: CollectForensicsV2Payload) -> ForensicsCollectionResults`: trigger a forensics collection (v2) job on a machine.
 
 ## Notes
 
