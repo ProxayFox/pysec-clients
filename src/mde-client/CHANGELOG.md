@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Refreshed upstream Microsoft Defender for Endpoint `$metadata` and added two
+  new canonical source contracts (`1.0.0`) with PyArrow and JSON Schema
+  projections: `forensics_collection` (`FORENSICS_COLLECTION_SCHEMA`,
+  `FORENSICS_ARTIFACT_TYPE`) and `public_recommendation_severity_summary_dto`
+  (`PUBLIC_RECOMMENDATION_SEVERITY_SUMMARY_DTO_SCHEMA`).
+- Added the `CollectForensicsV2Payload` action payload model and the
+  `CollectForensicArtifacts` member on `FULL_ACTION_TYPE` in `mde_client.models`.
+
+### Changed
+
+- Bumped the `action_availability_status` contract to `1.0.1` for the new
+  `FullActionType.CollectForensicArtifacts` enum value. Its Arrow schema is
+  unchanged.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added
@@ -247,7 +263,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   contract.
 - `py.typed` PEP 561 marker — type information is shipped with the package.
 
-[Unreleased]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.4.0...HEAD
+[Unreleased]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.5.0...HEAD
+[0.5.0]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.4.0...mde-client-v0.5.0
 [0.4.0]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.3.1...mde-client-v0.4.0
 [0.3.1]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.3.0...mde-client-v0.3.1
 [0.2.4]: https://github.com/ProxayFox/pysec-clients/compare/mde-client-v0.2.3...mde-client-v0.2.4
